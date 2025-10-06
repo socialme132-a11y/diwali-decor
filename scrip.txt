@@ -1,0 +1,69 @@
+// Simple JavaScript for interactive features
+document.addEventListener('DOMContentLoaded', function() {
+    // Add to Cart functionality
+    const addToCartButtons = document.querySelectorAll('.add-to-cart');
+    
+    addToCartButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const productName = this.closest('.product-card').querySelector('h3').textContent;
+            const productPrice = this.closest('.product-card').querySelector('.current-price').textContent;
+            
+            // Simple alert for demo
+            alert(`Added to cart: ${productName} - ${productPrice}`);
+            
+            // Here you would normally add to cart logic
+            console.log(`Product added: ${productName}, Price: ${productPrice}`);
+        });
+    });
+    
+    // Category buttons
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    
+    categoryButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const categoryName = this.closest('.category-card').querySelector('h3').textContent;
+            alert(`Navigating to: ${categoryName} category`);
+            // Here you would normally navigate to category page
+        });
+    });
+    
+    // CTA Buttons
+    const ctaButtons = document.querySelectorAll('.cta-button, .offer-btn');
+    
+    ctaButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            alert('Navigating to products page...');
+            // Here you would normally navigate to products page
+        });
+    });
+    
+    // Smooth scrolling for navigation links
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                const offsetTop = targetSection.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Countdown timer (simplified for demo)
+    function updateCountdown() {
+        const countdownElement = document.querySelector('.countdown span');
+        if (countdownElement) {
+            // This is a simple demo countdown
+            countdownElement.textContent = '⏰ Sale Ends in: 02 Days 15 Hours 30 Minutes';
+        }
+    }
+    
+    updateCountdown();
+});
